@@ -1,4 +1,4 @@
 {
-  "extends": ["@whtsky"],
-  "ignoreDeps": ["setuptools", "cython"]
+  "extends": ["github>whtsky/renovate-config"],
+  "ignoreDeps": ["setuptools"]
 }
