@@ -41,6 +41,13 @@ Usage
 ChangeLog
 ----------
 
+Version 3.0.4
+~~~~~~~~~~~~~~~
+
++ Reject `+`, underscores, and whitespace in decoded integer and string-length tokens (`#187 <https://github.com/whtsky/bencoder.pyx/pull/187>`_)
++ Improve bencode encode/decode performance by reusing numeric slices and reducing string-header allocations (`#188 <https://github.com/whtsky/bencoder.pyx/pull/188>`_)
++ Use UTF-8 byte lengths when encoding Python `str` values
+
 Version 3.0.3
 ~~~~~~~~~~~~~~~
 

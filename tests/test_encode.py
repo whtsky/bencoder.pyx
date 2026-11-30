@@ -41,6 +41,10 @@ def test_encode_string():
     assert coded == (l + ':' + b).encode()
 
 
+def test_encode_unicode_string_length():
+    assert bencode("é") == b"2:\xc3\xa9"
+
+
 def test_encode_list():
     assert bencode(['a', 'b', 3]) == b'l1:a1:bi3ee'
 

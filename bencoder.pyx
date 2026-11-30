@@ -118,15 +118,14 @@ cdef encode_long(x, list r):
 
 
 cdef encode_bytes(x, list r):
-    r.append(str(len(x)).encode())
-    r.append(b':')
+    r.append(b'%d:' % len(x))
     r.append(x)
 
 
 cdef encode_string(str x, list r):
-    r.append(str(len(x)).encode())
-    r.append(b':')
-    r.append(x.encode())
+    cdef bytes raw = x.encode()
+    r.append(b'%d:' % len(raw))
+    r.append(raw)
 
 
 cdef encode_list(x, list r):
