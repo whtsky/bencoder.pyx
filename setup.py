@@ -1,10 +1,8 @@
 import os.path
-import sys
 import os
 
 from setuptools import setup
 from setuptools.extension import Extension
-from setuptools.command.test import test as TestCommand
 
 pyx_path = 'bencoder.pyx'
 c_path = 'bencoder.c'
@@ -43,32 +41,6 @@ else:
 from Cython.Build import cythonize
 ext_modules = cythonize(extension)
 
-
-class PyTest(TestCommand):
-    user_options = [('pytest-args=', 'a', "Arguments to pass to py.test")]
-
-    def initialize_options(self):
-        TestCommand.initialize_options(self)
-        self.pytest_args = []
-
-    def run_tests(self):
-        # import here, cause outside the eggs aren't loaded
-        import coverage
-        cov = coverage.Coverage()
-        cov.start()
-
-        import pytest
-        errno = pytest.main(self.pytest_args)
-
-        cov.stop()
-        cov.save()
-        sys.exit(errno)
-
-
-cmdclass = {'test': PyTest}
-
-
-
 setup(
     name='bencoder.pyx',
     version='3.0.4',
@@ -82,7 +54,6 @@ setup(
     zip_safe=False,
     include_package_data=True,
     keywords=['bencoding', 'encode', 'decode', 'bittorrent', 'bencode', 'bencoder', 'cython'],
-    cmdclass=cmdclass,
     classifiers=[
         'Development Status :: 5 - Production/Stable',
         'Environment :: Other Environment',
@@ -107,5 +78,4 @@ setup(
     ext_modules=ext_modules,
     options=setup_options,
     install_requires=[],
-    tests_require=['cython', 'pytest', 'coverage'],
 )

@@ -6,9 +6,9 @@
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -U pip wheel setuptools
-python -m pip install -r test-requirements.txt
+python -m pip install --group test
 python -m pip install build asv
-python -m build --wheel --no-isolation
+python -m build --wheel
 python -m pip install --force-reinstall dist/*.whl
 python -m pytest -q tests
 ```

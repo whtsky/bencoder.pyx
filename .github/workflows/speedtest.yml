@@ -19,7 +19,7 @@ jobs:
           python-version: "3.14"
           architecture: "x64"
       - run: python -m pip install -U pip wheel setuptools
-      - run: python -m pip install -r test-requirements.txt
+      - run: python -m pip install --group test
       - run: python -m pip install asv build
       - run: asv machine --yes
       - run: asv continuous origin/${{ github.base_ref }} HEAD --factor 1.10 --show-stderr
