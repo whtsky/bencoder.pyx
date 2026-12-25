@@ -1,8 +1,10 @@
 # -*- coding: utf-8 -*-
 
-from bencoder import bencode, bdecode
+from bencoder import BTFailure, bencode, bdecode
 import os
 import sys
+
+import pytest
 
 TORRENT_PATH = os.path.join(
     os.path.abspath(os.path.dirname(__file__)),
@@ -76,6 +78,17 @@ def test_encode_dict_subclass():
     od['ka'] = 'va'
     od['kb'] = 2
     assert bencode(od) == b'd2:ka2:va2:kbi2ee'
+
+
+def test_encode_dict_mixed_str_and_bytes_keys():
+    assert bencode({b'b': 1, 'a': 2, b'c': 3}) == b'd1:ai2e1:bi1e1:ci3ee'
+    # keys are sorted by their UTF-8 bytes
+    assert bencode({'\u00e9': 1, b'z': 2}) == b'd1:zi2e2:\xc3\xa9i1ee'
+
+
+def test_encode_dict_duplicate_str_and_bytes_key():
+    with pytest.raises(BTFailure):
+        bencode({b'a': 1, 'a': 2})
 
 
 def test_encode_complex():
