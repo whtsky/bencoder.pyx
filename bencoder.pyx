@@ -138,7 +138,14 @@ cdef encode_list(x, list r):
 cdef encode_dict(x, list r):
     r.append(b'd')
     item_list = list(x.items())
-    item_list.sort()
+    try:
+        item_list.sort()
+    except TypeError:
+        # str and bytes can't be compared, so sort all keys as bytes
+        items = {k.encode() if isinstance(k, str) else k: v for k, v in item_list}
+        if len(items) != len(item_list):
+            raise BTFailure("Can't encode a dict with the same key as str and bytes")
+        item_list = sorted(items.items())
     for k, v in item_list:
         if isinstance(k, str):
             k = k.encode()
